@@ -24,11 +24,14 @@ const GIST_FILENAME = 'gistfile1.txt';
 
 
 async function handleGetRequest() {
-  const { GITHUB_TOKEN } = process.env;
-  const GIST_ID = '5fb15da271cc16fbacad053b706bb4e8';
+  const { GITHUB_TOKEN, GIST_ID } = process.env;
 
-  if (!GITHUB_TOKEN) {
-    const message = 'Server is not configured. Missing GITHUB_TOKEN environment variable.';
+  const missingVars = [];
+  if (!GITHUB_TOKEN) missingVars.push('GITHUB_TOKEN');
+  if (!GIST_ID) missingVars.push('GIST_ID');
+
+  if (missingVars.length > 0) {
+    const message = `Server is not configured. Missing environment variables: ${missingVars.join(', ')}.`;
     console.error(message);
     return jsonResponse(500, { message });
   }
